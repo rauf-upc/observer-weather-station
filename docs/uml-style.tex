@@ -1,0 +1,26 @@
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,shapes.multipart}
+
+\definecolor{diagramblue}{RGB}{232,240,247}
+\definecolor{controlblue}{RGB}{27,76,112}
+\tikzset{
+  uml box/.style={
+    rectangle split, rectangle split parts=2,
+    rectangle split part align={center,left,left},
+    draw=controlblue, fill=diagramblue, rounded corners=2pt,
+    font=\sffamily\fontsize{8.5}{10}\selectfont,
+    align=left, inner xsep=5pt, inner ysep=3pt
+  },
+  has fields/.style={rectangle split parts=3},
+  use/.style={draw=controlblue, semithick, dashed, -{Straight Barb[length=2mm]}},
+  realize/.style={draw=controlblue, semithick, dashed, -{Triangle[open,length=2.5mm]}},
+  realization branch/.style={draw=controlblue, semithick, dashed},
+  association/.style={draw=controlblue, semithick, -{Straight Barb[length=2mm]}}
+}
+
+\newcommand{\umlindent}{\hspace*{1em}}
+\newcommand{\umlweather}[1]{
+  + #1(temperature: double,\\
+  \umlindent humidity: double,\\
+  \umlindent pressure: double): void
+}

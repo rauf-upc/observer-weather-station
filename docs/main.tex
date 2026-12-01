@@ -1,0 +1,73 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage[top=2.2cm,bottom=2.2cm,left=2.3cm,right=2.3cm]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.04}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.28em}
+
+\usepackage{booktabs,tabularx}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\input{uml-style}
+
+\newcommand{\studentname}{Rauf Muhammad}
+\hypersetup{
+  pdftitle={Observer Pattern Weather Station},
+  pdfauthor={Rauf Muhammad}
+}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0.85em}{0.30em}
+\setlength{\intextsep}{0.60\baselineskip}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\studentname}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries Observer Pattern Weather Station\par}
+\end{center}
+
+\section*{Observer pattern participants}
+\begin{table}[H]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.16}
+  \begin{tabularx}{\linewidth}{@{}llY@{}}
+    \toprule
+    \textbf{Role} & \textbf{Java type} & \textbf{Responsibility} \\
+    \midrule
+    Subject & \texttt{WeatherStation} & Stores measurements and notifies subscribers. \\
+    Observer interface & \texttt{WeatherObserver} & Defines the \texttt{update} method for all observers. \\
+    Concrete observer & \texttt{CurrentConditionsDisplay} & Displays temperature, humidity, and pressure. \\
+    Concrete observer & \texttt{TemperatureAlert} & Warns when the temperature exceeds $30\,^\circ$C. \\
+    Concrete observer & \texttt{TemperatureStatistics} & Reports the minimum, maximum, average, and count. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Observer pattern participants and their responsibilities.}
+\end{table}
+
+\section*{Loose coupling and extensibility}
+When \texttt{setMeasurements} receives a reading, the station stores all three values and calls \texttt{update} on each subscribed observer. The station uses only the \texttt{WeatherObserver} interface, so each observer decides how to use the measurements. A new component can receive readings by implementing \texttt{update} and subscribing to the station. The statistics observer joins after the manual demonstration through the same subscription method.
+
+\texttt{Main} manages subscriptions and starts the automatic demonstration. It takes readings from \texttt{WeatherDataGenerator} and sends them to the station at one-second intervals. The generator produces readings independently and keeps only its own time variable.
+
+\section*{UML class diagram}
+\begin{figure}[H]
+  \centering
+  \input{uml-diagram}
+  \caption{Weather station classes, interface, and relationships.}
+\end{figure}
+\end{document}

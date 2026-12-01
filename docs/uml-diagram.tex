@@ -1,0 +1,89 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[uml box,text width=4.40cm,anchor=north] (display) at (7.40,-1.20) {
+    \textbf{CurrentConditionsDisplay}
+    \nodepart{two}
+    \shortstack[l]{\umlweather{update}\\\umlweather{display}}
+  };
+  \node[uml box,text width=4.40cm,anchor=north] (alert) at (7.40,-4.32) {
+    \textbf{TemperatureAlert}
+    \nodepart{two}
+    \shortstack[l]{
+      \umlweather{update}\\
+      + checkTemperature(\\
+      \umlindent temperature: double): void
+    }
+  };
+  \node[uml box,has fields,text width=4.40cm,anchor=north] (statistics) at (7.40,-7.12) {
+    \textbf{TemperatureStatistics}
+    \nodepart{two}
+    $-$ minimum: double\\
+    $-$ maximum: double\\
+    $-$ total: double\\
+    $-$ count: int
+    \nodepart{three}
+    \shortstack[l]{\umlweather{update}}
+  };
+  \coordinate (leftcolumn) at (1.95,0);
+  \node[uml box,text width=3.55cm] (main) at (leftcolumn |- alert.center) {
+    \textbf{Main}
+    \nodepart{two}
+    \shortstack[l]{
+      + \underline{main(args: String[]):}\\
+      \umlindent \underline{void}
+    }
+  };
+  \node[uml box,has fields,text width=3.55cm] (generator) at (leftcolumn |- statistics.center) {
+    \textbf{WeatherDataGenerator}
+    \nodepart{two}
+    $-$ t: double
+    \nodepart{three}
+    + getValues(): double[]
+  };
+  \coordinate (rightcolumn) at (13.65,0);
+  \node[uml box,has fields,text width=4.75cm,anchor=north] (station) at (rightcolumn) {
+    \textbf{WeatherStation}
+    \nodepart{two}
+    \shortstack[l]{
+      $-$ observers:\\
+      \umlindent List\textless WeatherObserver\textgreater\\
+      $-$ temperature: double\\
+      $-$ humidity: double\\
+      $-$ pressure: double
+    }
+    \nodepart{three}
+    \shortstack[l]{
+      + subscribe(\\
+      \umlindent observer: WeatherObserver): void\\
+      + unsubscribe(\\
+      \umlindent observer: WeatherObserver): void\\
+      + setMeasurements(\\
+      \umlindent temperature: double,\\
+      \umlindent humidity: double,\\
+      \umlindent pressure: double): void\\
+      $-$ notifyObservers(): void
+    }
+  };
+  \node[uml box,text width=4.75cm,anchor=north] (observer) at (13.65,-7.05) {
+    \guillemotleft interface\guillemotright\\
+    \textbf{WeatherObserver}
+    \nodepart{two}
+    \shortstack[l]{\umlweather{update}}
+  };
+
+  \draw[use] (main.north) |- ([yshift=-12pt]station.north west);
+  \draw[use] ([yshift=6pt]main.east) -- ++(0.55,0) |- (display.west);
+  \draw[use] (main.east) -- (alert.west);
+  \draw[use] ([yshift=-6pt]main.east) -- ++(0.55,0) |- (statistics.west);
+  \draw[use] (main.south) -- (generator.north);
+
+  \coordinate (realizationbus) at (10.50,0);
+  \draw[realization branch] (display.east) -- (realizationbus |- display.east)
+    -- (realizationbus |- statistics.east) -- (statistics.east);
+  \draw[realization branch] (alert.east) -- (realizationbus |- alert.east);
+  \draw[realize] (realizationbus |- observer.west) -- (observer.west);
+  \draw[association] (station.south) --
+    node[left,near start,xshift=-3pt,font=\footnotesize] {$0..*$}
+    node[left,near end,xshift=-3pt,font=\footnotesize] {$0..*$}
+    node[right,font=\footnotesize] {observers}
+    (observer.north);
+\end{tikzpicture}
